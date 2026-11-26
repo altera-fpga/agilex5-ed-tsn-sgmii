@@ -1,0 +1,260 @@
+From 891d869af06028b6d9fdb4f9e93d051d8e3e61c8 Mon Sep 17 00:00:00 2001
+From: Mahesh Vaidya <mahesh.vaidya@altera.com>
+Date: Fri, 6 Nov 2026 13:30:04 -0800
+Subject: [PATCH 01/10] dt-bindings: net: Document the Altera MRPHY soft-PCS
+ and its DR controller
+
+The Agilex 5 multi-rate PHY (MRPHY) soft-PCS reuses the
+altr,gmii-to-sgmii-2.0 compatible but replaces the converter's three
+register windows with a single "mrphy" window, and adds the properties
+that tie a port to the Dynamic Reconfiguration controller and the
+User-Space CSR block it shares with the other ports.
+
+dwmac-socfpga reaches the converter through the
+altr,gmii-to-sgmii-converter phandle and then looks each window up by
+reg-name, so both layouts work with one compatible and no driver change
+is needed. Describe the MRPHY layout alongside the original one and add
+bindings for the two blocks it references.
+
+Upstream-Status: Pending
+Signed-off-by: Mahesh Vaidya <mahesh.vaidya@altera.com>
+---
+ .../bindings/net/altr,gmii-to-sgmii-2.0.yaml  | 116 ++++++++++++++++++--
+ .../bindings/net/altr,mrphy-user-csr.yaml     | 39 ++++++++
+ .../bindings/net/altr,xcvr-dr-controller.yaml | 39 ++++++++
+ 3 files changed, 185 insertions(+), 9 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/altr,mrphy-user-csr.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/altr,xcvr-dr-controller.yaml
+
+diff --git a/Documentation/devicetree/bindings/net/altr,gmii-to-sgmii-2.0.yaml b/Documentation/devicetree/bindings/net/altr,gmii-to-sgmii-2.0.yaml
+index aafb6447b6c2..e23a1e85f5b1 100644
+--- a/Documentation/devicetree/bindings/net/altr,gmii-to-sgmii-2.0.yaml
++++ b/Documentation/devicetree/bindings/net/altr,gmii-to-sgmii-2.0.yaml
+@@ -10,24 +10,94 @@ title: Altera GMII to SGMII Converter
+ maintainers:
+   - Matthew Gerlach <matthew.gerlach@altera.com>
+ 
+-description:
++description: |
+   This binding describes the Altera GMII to SGMII converter.
+ 
++  Two register layouts exist. The original converter exposes the emac
++  splitter, the adapter and the TSE control port as three windows. The
++  Agilex 5 multi-rate PHY (MRPHY) soft-PCS replaces all three with a
++  single "mrphy" window and adds the properties that wire a port to its
++  Dynamic Reconfiguration controller.
++
+ properties:
+   compatible:
+     const: altr,gmii-to-sgmii-2.0
+ 
+   reg:
+-    items:
+-      - description: Registers for the emac splitter IP
+-      - description: Registers for the GMII to SGMII converter.
+-      - description: Registers for TSE control.
++    minItems: 1
++    maxItems: 3
+ 
+   reg-names:
+-    items:
+-      - const: hps_emac_interface_splitter_avalon_slave
+-      - const: gmii_to_sgmii_adapter_avalon_slave
+-      - const: eth_tse_control_port
++    minItems: 1
++    maxItems: 3
++
++  altr,phy-num:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Index of this port within the MRPHY User-Space CSR and Dynamic
++      Reconfiguration register banks, which are shared between ports.
++
++  altr,drphy:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the altr,xcvr-dr-controller that reconfigures this
++      port's transceiver. Only present on ports that change speed across
++      the 1G/2.5G boundary; ports without it run at a single rate.
++
++  altr,mrphy-usrspc:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the altr,mrphy-user-csr block holding this port's
++      reset, operating-speed and status registers.
++
++  altr,drphy-profile-1g:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Dynamic Reconfiguration profile that selects the 1G transceiver
++      configuration for this port.
++
++  altr,drphy-profile-2500:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Dynamic Reconfiguration profile that selects the 2.5G transceiver
++      configuration for this port.
++
++dependentRequired:
++  altr,drphy:
++    - altr,mrphy-usrspc
++    - altr,phy-num
++    - altr,drphy-profile-1g
++    - altr,drphy-profile-2500
++  altr,mrphy-usrspc:
++    - altr,drphy
++
++oneOf:
++  - properties:
++      reg:
++        minItems: 3
++        maxItems: 3
++      reg-names:
++        minItems: 3
++        maxItems: 3
++        items:
++          - const: hps_emac_interface_splitter_avalon_slave
++          - const: gmii_to_sgmii_adapter_avalon_slave
++          - const: eth_tse_control_port
++    required:
++      - reg
++      - reg-names
++  - properties:
++      reg:
++        minItems: 1
++        maxItems: 1
++      reg-names:
++        minItems: 1
++        maxItems: 1
++        items:
++          - const: mrphy
++    required:
++      - reg
++      - reg-names
+ 
+ required:
+   - compatible
+@@ -47,3 +117,31 @@ examples:
+                     "gmii_to_sgmii_adapter_avalon_slave",
+                     "eth_tse_control_port";
+     };
++
++  - |
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        drphy: phy-dr@30020700 {
++            compatible = "altr,xcvr-dr-controller";
++            reg = <0x30020700 0x80>;
++        };
++
++        mrphy_usrspc: mrphy-usrspc@30020300 {
++            compatible = "altr,mrphy-user-csr";
++            reg = <0x30020300 0x50>;
++        };
++
++        phy@30020100 {
++            compatible = "altr,gmii-to-sgmii-2.0";
++            reg = <0x30020100 0x80>;
++            reg-names = "mrphy";
++
++            altr,phy-num = <0>;
++            altr,drphy = <&drphy>;
++            altr,mrphy-usrspc = <&mrphy_usrspc>;
++            altr,drphy-profile-1g = <1>;
++            altr,drphy-profile-2500 = <2>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/net/altr,mrphy-user-csr.yaml b/Documentation/devicetree/bindings/net/altr,mrphy-user-csr.yaml
+new file mode 100644
+index 000000000000..880539f2ffcf
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/altr,mrphy-user-csr.yaml
+@@ -0,0 +1,39 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++# Copyright (C) 2025 Altera Corporation
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/altr,mrphy-user-csr.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Altera MRPHY User-Space Control and Status Registers
++
++maintainers:
++  - Mahesh Vaidya <mahesh.vaidya@altera.com>
++
++description:
++  User-Space CSR block of the Agilex 5 multi-rate PHY (MRPHY) soft IP.
++  It holds the per-port reset, operating-speed and status registers used
++  while a Dynamic Reconfiguration profile change is in flight, plus the
++  measured datapath delay registers. One block serves every port driven
++  by the same Dynamic Reconfiguration controller, and the ports select
++  their slice with the altr,phy-num property on the soft-PCS node.
++
++properties:
++  compatible:
++    const: altr,mrphy-user-csr
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    mrphy-usrspc@30020300 {
++        compatible = "altr,mrphy-user-csr";
++        reg = <0x30020300 0x50>;
++    };
+diff --git a/Documentation/devicetree/bindings/net/altr,xcvr-dr-controller.yaml b/Documentation/devicetree/bindings/net/altr,xcvr-dr-controller.yaml
+new file mode 100644
+index 000000000000..a3416dca5e04
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/altr,xcvr-dr-controller.yaml
+@@ -0,0 +1,39 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++# Copyright (C) 2025 Altera Corporation
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/altr,xcvr-dr-controller.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Altera Transceiver Dynamic Reconfiguration Controller
++
++maintainers:
++  - Mahesh Vaidya <mahesh.vaidya@altera.com>
++
++description:
++  Control registers for the transceiver Dynamic Reconfiguration (DR)
++  controller in the Agilex 5 FPGA fabric. The controller switches a
++  multi-rate PHY between pre-built transceiver profiles so a port can
++  change speed across the 1G/2.5G boundary at runtime. One controller
++  is shared by the MRPHY soft-PCS instances that reference it through
++  their altr,drphy phandle.
++
++properties:
++  compatible:
++    const: altr,xcvr-dr-controller
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    phy-dr@30020700 {
++        compatible = "altr,xcvr-dr-controller";
++        reg = <0x30020700 0x80>;
++    };
+-- 
+2.34.1

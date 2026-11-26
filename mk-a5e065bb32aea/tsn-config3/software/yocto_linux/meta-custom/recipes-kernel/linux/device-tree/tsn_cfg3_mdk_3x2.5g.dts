@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2025, Altera Corporation
+ *
+ * Agilex 5 SoCDK TSN Config-3 with Dynamic Reconfiguration:
+ *   - eth0 (gmac0): 1G + 2.5G via Marvell 88E2110, TSN + PTP
+ *   - eth1 (gmac1): 10M/100M/1G/2.5G via Marvell 88E2110, no TSN/PTP
+ *   - eth2 (gmac2): 2.5G SFP cage (fixed-link), TSN + PTP
+ */
+#include "socfpga_agilex5_socdk_modular.dts"
+
+/ {
+	/*
+	 * MRPHY soft-PCS CSR for each port. PHY0 and PHY1 reference
+	 * the shared DR controller and User-Space CSR. PHY2 (SFP) is
+	 * fixed at 2.5G and does not use DR.
+	 */
+	gmii_to_sgmii_converter0: phy@30020100 {
+		compatible = "altr,gmii-to-sgmii-2.0";
+		reg = <0x0 0x30020100 0x0 0x80>;
+		reg-names = "mrphy";
+
+		altr,drphy = <&drphy>;
+		altr,mrphy-usrspc = <&mrphy_usrspc>;
+		altr,phy-num = <0>;
+		altr,drphy-profile-1g = <1>;
+		altr,drphy-profile-2500 = <2>;
+	};
+
+	gmii_to_sgmii_converter1: phy@30020180 {
+		compatible = "altr,gmii-to-sgmii-2.0";
+		reg = <0x0 0x30020180 0x0 0x80>;
+		reg-names = "mrphy";
+
+		altr,drphy = <&drphy>;
+		altr,mrphy-usrspc = <&mrphy_usrspc>;
+		altr,phy-num = <1>;
+		altr,drphy-profile-1g = <3>;
+		altr,drphy-profile-2500 = <4>;
+	};
+
+	gmii_to_sgmii_converter2: phy@30020200 {
+		compatible = "altr,gmii-to-sgmii-2.0";
+		reg = <0x0 0x30020200 0x0 0x80>;
+		reg-names = "mrphy";
+		altr,phy-num = <2>;
+	};
+
+	/* Shared Dynamic Reconfiguration controller (PHY0 + PHY1). */
+	drphy: phy-dr@30020700 {
+		compatible = "altr,xcvr-dr-controller";
+		reg = <0x0 0x30020700 0x0 0x80>;
+	};
+
+	/* MRPHY User-Space CSR: per-port reset, status, delay regs. */
+	mrphy_usrspc: mrphy-usrspc@30020300 {
+		compatible = "altr,mrphy-user-csr";
+		reg = <0x0 0x30020300 0x0 0x50>;
+	};
+
+	mdio: mdio@30020500 {
+		compatible = "altr,altr-mdio";
+		reg = <0x0 0x30020500 0x0 0x100>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		phy_0: ethernet-phy@0 {
+			reg = <0>;
+			compatible = "ethernet-phy-ieee802.3-c45";
+			max-speed = <2500>;
+		};
+
+		phy_1: ethernet-phy@1c {
+			reg = <0x1c>;
+			compatible = "ethernet-phy-ieee802.3-c45";
+			max-speed = <2500>;
+		};
+	};
+
+	i2c5: i2c@30020600 {
+		compatible = "altr,softip-i2c-v1.0";
+		reg = <0x0 0x30020600 0x0 0x100>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		interrupt-parent = <&intc>;
+		interrupts = <0 0x33 4>;
+		clocks = <&clkmgr AGILEX5_L4_SP_CLK>;
+		fifo-size = <256>;
+		clock-frequency = <400000>;
+	};
+};
+
+&gmac0 {
+	status = "okay";
+	phy-mode = "2500base-x";
+	mac-mode = "gmii";
+	phy-handle = <&phy_0>;
+	max-speed = <2500>;
+	altr,min-speed = <1000>;        /* eth0: advertise 1G + 2.5G only */
+	max-frame-size = <9000>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+	altr,gmii-to-sgmii-converter = <&gmii_to_sgmii_converter0>;
+	altr,mrphy-1g-crc-workaround;
+};
+
+&gmac1 {
+	status = "okay";
+	phy-mode = "2500base-x";
+	mac-mode = "gmii";
+	phy-handle = <&phy_1>;
+	max-speed = <2500>;
+	/* No altr,min-speed; eth1 advertises 10M/100M/1G/2.5G. */
+	max-frame-size = <9000>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+	altr,gmii-to-sgmii-converter = <&gmii_to_sgmii_converter1>;
+	altr,mrphy-1g-crc-workaround;
+};
+
+&gmac2 {
+	status = "okay";
+	phy-mode = "2500base-x";
+	mac-mode = "gmii";
+	max-speed = <2500>;
+	max-frame-size = <9000>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+	altr,gmii-to-sgmii-converter = <&gmii_to_sgmii_converter2>;
+	altr,mrphy-1g-crc-workaround;
+
+	sfp28_cage: sfp {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c5>;
+	};
+
+	/*
+	 * fixed-link pins eth2 at 2.5G; no PHY-side autoneg, so no
+	 * altr,min-speed is needed.
+	 */
+	fixed-link {
+		speed = <2500>;
+		full-duplex;
+	};
+};

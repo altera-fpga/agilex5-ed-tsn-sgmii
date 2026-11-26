@@ -17,7 +17,7 @@ mkdir -p $LOG_DIR
 sed -i "s|^[[:space:]]*QUARTUS_VERSION=.*|QUARTUS_VERSION=$QUARTUS_VERSION|" scripts/build-hw-mdk-3x2.5G.sh
 
 echo "PWD --- $PWD"
-# cd src/hw/a5e065bb32aes1_mdk_3x2.5G/
+# cd mk-a5e065bb32aea/tsn-config3/syn/3x2.5G/
 arc shell $QUARTUS_VERSION -- "$SCRIPT_PATH/auto_upgrade.sh $PROJECT_PATH/top.qpf top"  2>&1 | tee $LOG_DIR/quartus_update.log
 
 # # we pick socfpga_refdes from GHRD release 25.1 RC8 build 

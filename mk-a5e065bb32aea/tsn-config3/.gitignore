@@ -1,0 +1,21 @@
+# Makefile install and staging directories
+/install/
+
+# Standard Quartus generated directories
+/dni/
+/output_files/
+/qdb/
+/tmp-clearbox/
+/syn/3x2.5G/dni/
+/syn/3x2.5G/output_files/
+/syn/3x2.5G/qdb/
+/syn/3x2.5G/tmp-clearbox/
+
+# Log files created by Quartus
+quartus.log
+quartus.rec
+quartus.rec.log.flock
+quartus.log.save
+quartus.rec.save
+serv_req_info.txt
+*.qws

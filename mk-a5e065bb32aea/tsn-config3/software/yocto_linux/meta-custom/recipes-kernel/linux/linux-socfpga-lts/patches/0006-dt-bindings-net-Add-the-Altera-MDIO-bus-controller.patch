@@ -1,0 +1,76 @@
+From 82106150288873fe35020a208da1d757abe72d70 Mon Sep 17 00:00:00 2001
+From: Mahesh Vaidya <mahesh.vaidya@altera.com>
+Date: Fri, 6 Nov 2026 13:30:54 -0800
+Subject: [PATCH 06/10] dt-bindings: net: Add the Altera MDIO bus controller
+
+Document the standalone MDIO bus controller soft IP used when several
+MACs share one external management bus and their PHYs are therefore not
+reachable through a MAC-integrated MDIO bus.
+
+The compatible string is spelled altr,altr-mdio to match the driver and
+the device trees already in the field.
+
+Upstream-Status: Pending
+Signed-off-by: Mahesh Vaidya <mahesh.vaidya@altera.com>
+---
+ .../bindings/net/altr,altr-mdio.yaml          | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/altr,altr-mdio.yaml
+
+diff --git a/Documentation/devicetree/bindings/net/altr,altr-mdio.yaml b/Documentation/devicetree/bindings/net/altr,altr-mdio.yaml
+new file mode 100644
+index 000000000000..17e0c46737dd
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/altr,altr-mdio.yaml
+@@ -0,0 +1,48 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++# Copyright (C) 2025 Altera Corporation
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/altr,altr-mdio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Altera MDIO Bus Controller
++
++maintainers:
++  - Mahesh Vaidya <mahesh.vaidya@altera.com>
++
++description:
++  Standalone MDIO bus controller soft IP in the Agilex 5 FPGA fabric.
++  It drives the management interface of PHYs that are not reachable
++  through a MAC-integrated MDIO bus, which is the case when several
++  MACs share one external management bus.
++
++allOf:
++  - $ref: mdio.yaml#
++
++properties:
++  compatible:
++    const: altr,altr-mdio
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio@30020500 {
++        compatible = "altr,altr-mdio";
++        reg = <0x30020500 0x100>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy@0 {
++            compatible = "ethernet-phy-ieee802.3-c45";
++            reg = <0>;
++            max-speed = <2500>;
++        };
++    };
+-- 
+2.34.1
+

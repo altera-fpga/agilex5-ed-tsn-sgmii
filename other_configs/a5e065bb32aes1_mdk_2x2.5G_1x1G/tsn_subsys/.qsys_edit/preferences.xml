@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <window width="3828" height="2011" x="-1" y="0" />
+ <systemtable filter="All Interfaces" />
+ <library expandedCategories="Existing IP Variants,Library,Project" />
+ <generation
+   path=""
+   documentation="0"
+   block_symbol_file="0"
+   use_parallel_ip_generation="1" />
+</preferences>

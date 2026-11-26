@@ -55,15 +55,15 @@ The system block diagram is shown below:
 
 - Directory Structure used in this example design
  ```bash
-    |--- doc  
-    |--- src
-    |   |--- hw 
-    |   |--- sw 
+    |--- doc
+    |--- scripts                     CI build scripts
+    |--- mk-a5e065bb32aea
+    |   |--- tsn-config3             GSRD 2.0 design (Makefile, design variants, software/yocto_linux)
  ```
 
 ## Project Details 
 - **Family**: Agilex 5
-- **Quartus Version**: 26.1
+- **Quartus Version**: 26.3
 - **Development Kit**: Agilex 5 FPGA E-Series 065B Modular Development Kit MK-A5E065BB32AEA
 - **Device Part**:A5ED065BB32AE4S
 - **Category**: HPS, Ethernet
@@ -74,7 +74,8 @@ The system block diagram is shown below:
   
 ## Getting Started
 Follow the steps below to build the design
-- [HW Build Readme](src/hw/a5e065bb32aea_mdk_3x2.5G/README.md)
-- [SW Build Readme](src/sw/README.md)
+- [Design and Build Readme](mk-a5e065bb32aea/tsn-config3/README.md)
+- [HW Design Readme](mk-a5e065bb32aea/tsn-config3/syn/3x2.5G/README.md)
+- [SW Build Readme](mk-a5e065bb32aea/tsn-config3/software/yocto_linux/README.md)
 
 

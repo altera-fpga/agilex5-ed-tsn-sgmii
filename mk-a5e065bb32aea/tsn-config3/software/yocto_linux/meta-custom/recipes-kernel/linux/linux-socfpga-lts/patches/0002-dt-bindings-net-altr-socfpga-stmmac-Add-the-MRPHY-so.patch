@@ -1,0 +1,57 @@
+From 904def09570b4a5a9ac0bf6f0fd26a4c9fb0508b Mon Sep 17 00:00:00 2001
+From: Mahesh Vaidya <mahesh.vaidya@altera.com>
+Date: Fri, 6 Nov 2026 13:30:05 -0800
+Subject: [PATCH 02/10] dt-bindings: net: altr,socfpga-stmmac: Add the MRPHY
+ soft-PCS properties
+
+Ports driven by the Agilex 5 MRPHY soft-PCS run in 2500base-x and use
+two Altera-specific properties that the binding does not describe yet:
+altr,min-speed, which keeps a port off rates its transceiver profiles do
+not cover, and altr,mrphy-1g-crc-workaround, which opts a port in to the
+board-specific 1G CRC workaround.
+
+The binding sets unevaluatedProperties: false, so without this every
+MRPHY port fails dtbs_check.
+
+Upstream-Status: Pending
+Signed-off-by: Mahesh Vaidya <mahesh.vaidya@altera.com>
+---
+ .../bindings/net/altr,socfpga-stmmac.yaml         | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+index fc445ad5a1f1..8d58ecd880fa 100644
+--- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
++++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+@@ -83,6 +83,7 @@ properties:
+       - rgmii-txid
+       - sgmii
+       - 1000base-x
++      - 2500base-x
+ 
+   rxc-skew-ps:
+     description: Skew control of RXC pad
+@@ -125,6 +126,20 @@ properties:
+     description:
+       Should be the phandle to the gmii to sgmii converter soft IP.
+ 
++  altr,min-speed:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Lowest link speed in Mbps that this port may advertise. Used to
++      keep a port off rates its transceiver profiles do not cover.
++
++  altr,mrphy-1g-crc-workaround:
++    type: boolean
++    description:
++      Drive the MRPHY soft-PCS at its 2.5G line rate while reporting a
++      1G link, working around a board-specific clocking issue that
++      corrupts the frame CRC at 1G. Only valid on ports whose
++      altr,gmii-to-sgmii-converter is an MRPHY soft-PCS.
++
+   altr,sysmgr-syscon:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     description:
+-- 
+2.34.1
+

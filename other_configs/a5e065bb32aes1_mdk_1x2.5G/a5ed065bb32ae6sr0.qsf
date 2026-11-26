@@ -1,0 +1,190 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2024  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the Intel FPGA Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 24.3.0 Build 212 11/18/2024 SC Pro Edition
+# Date created = 00:48:12  March 28, 2025
+#
+# -------------------------------------------------------------------------- #
+set_global_assignment -name TOP_LEVEL_ENTITY agilex5_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 24.3.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "00:48:12  MARCH 28, 2025"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1.0 Pro Edition"
+set_global_assignment -name FAMILY "Agilex 5"
+set_global_assignment -name DEVICE A5ED065BB32AE6SR0
+set_global_assignment -name IP_SEARCH_PATHS "intel_custom_ip/**/*;custom_ip/**/*"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name HPS_DAP_NO_CERTIFICATE on
+set_global_assignment -name ENABLE_INTERMEDIATE_SNAPSHOTS ON
+set_global_assignment -name USE_HPS_COLD_RESET SDM_IO10
+set_global_assignment -name USE_CONF_DONE SDM_IO16
+set_global_assignment -name HPS_INITIALIZATION "HPS FIRST"
+set_global_assignment -name QSPI_OWNERSHIP HPS
+set_global_assignment -name DEVICE_INITIALIZATION_CLOCK OSC_CLK_1_125MHZ
+set_global_assignment -name HPS_DAP_SPLIT_MODE "SDM PINS"
+set_global_assignment -name VID_OPERATION_MODE "PMBUS MASTER"
+set_global_assignment -name USE_PWRMGT_SCL SDM_IO0
+set_global_assignment -name USE_PWRMGT_SDA SDM_IO16
+set_global_assignment -name PWRMGT_BUS_SPEED_MODE "400 KHZ"
+set_global_assignment -name PWRMGT_PAGE_COMMAND_ENABLE ON
+set_global_assignment -name PWRMGT_SLAVE_DEVICE_TYPE OTHER
+set_global_assignment -name PWRMGT_SLAVE_DEVICE0_ADDRESS 74
+set_global_assignment -name PWRMGT_SLAVE_DEVICE1_ADDRESS 75
+set_global_assignment -name PWRMGT_SLAVE_DEVICE2_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE3_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE4_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE5_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE6_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE7_ADDRESS 00
+set_global_assignment -name PWRMGT_VOLTAGE_OUTPUT_FORMAT "LINEAR FORMAT"
+set_global_assignment -name PWRMGT_LINEAR_FORMAT_N "-12"
+set_global_assignment -name PWRMGT_TRANSLATED_VOLTAGE_VALUE_UNIT VOLTS
+set_global_assignment -name STRATIX_JTAG_USER_CODE 4
+set_global_assignment -name USE_CHECKSUM_AS_USERCODE OFF
+set_location_assignment IOPLL_X178_Y146_N1 -to soc_inst|subsys_tsn|iopll_0|iopll_0|tennm_ph2_iopll
+set_location_assignment PIN_AY120 -to osc_clk
+set_instance_assignment -name GLOBAL_SIGNAL GLOBAL_CLOCK -to osc_clk -entity agilex5_top
+set_location_assignment PIN_AU129 -to pp_app_tx_serial_data[0]
+set_location_assignment PIN_AU126 -to pp_app_tx_serial_data_n[0]
+set_location_assignment PIN_AT135 -to app_pp_rx_serial_data[0]
+set_location_assignment PIN_AT133 -to app_pp_rx_serial_data_n[0]
+set_location_assignment PIN_BM109 -to emac_ptp_pps[0]
+set_location_assignment PIN_CL76 -to emac_ptp_trig[0]
+set_location_assignment PIN_BM112 -to c3_emac0_mdio_mdc0
+set_location_assignment PIN_BM118 -to c3_emac0_mdio_mdio0
+set_location_assignment PIN_BU31 -to usb31_io_vbus_det
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_vbus_det
+set_location_assignment PIN_BP22 -to usb31_io_flt_bar
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_flt_bar
+set_location_assignment PIN_BR22 -to usb31_io_usb31_id
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb31_id
+set_location_assignment PIN_BM28 -to usb31_io_usb_ctrl[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb_ctrl[1]
+set_location_assignment PIN_AP120 -to usb31_phy_refclk_p_clk
+set_instance_assignment -name IO_STANDARD "CURRENT MODE LOGIC (CML)" -to usb31_phy_refclk_p_clk
+set_location_assignment PIN_AM135 -to usb31_phy_rx_serial_p_i_rx_serial_p
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_p_i_rx_serial_p
+set_location_assignment PIN_AM133 -to usb31_phy_rx_serial_n_i_rx_serial_n
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_n_i_rx_serial_n
+set_location_assignment PIN_AN129 -to usb31_phy_tx_serial_p_o_tx_serial_p
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_p_o_tx_serial_p
+set_location_assignment PIN_AN126 -to usb31_phy_tx_serial_n_o_tx_serial_n
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_n_o_tx_serial_n
+set_location_assignment PIN_BK31 -to fpga_clk_100
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_clk_100
+set_location_assignment PIN_BU28 -to fpga_reset_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_reset_n
+set_location_assignment PIN_CF12 -to fpga_led_pio[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_led_pio[0]
+set_location_assignment PIN_BU22 -to fpga_dipsw_pio[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_dipsw_pio[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to fpga_dipsw_pio[0]
+set_location_assignment PIN_CH12 -to fpga_dipsw_pio[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_dipsw_pio[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to fpga_dipsw_pio[1]
+set_location_assignment PIN_BW19 -to fpga_button_pio[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_button_pio[0]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_osc_clk
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_jtag_tck
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_jtag_tms
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_jtag_tdo
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_jtag_tdi
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_jtag_tdo
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_jtag_tck
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_jtag_tms
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_jtag_tdi
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_CLK
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_STP
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DIR
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_NXT
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_STP
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_CLK
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DIR
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_NXT
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA1
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA1
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA1
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA2
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA2
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA2
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA3
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA3
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA3
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA4
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA4
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA4
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA5
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA5
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA5
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA6
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA6
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA6
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_usb1_DATA7
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA7
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_usb1_DATA7
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_uart0_TX
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_uart0_RX
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_uart0_TX
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_uart0_RX
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio0_io0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio0_io0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio0_io10
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io10
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio0_io10
+set_global_assignment -name NUMBER_OF_SLAVE_DEVICE 2
+set_global_assignment -name VERILOG_FILE agilex5_top.v
+set_global_assignment -name VERILOG_FILE custom_ip/debounce/debounce.v
+set_global_assignment -name VERILOG_FILE custom_ip/csr_shell.sv
+set_global_assignment -name VERILOG_FILE custom_ip/tsn_shell.sv
+set_global_assignment -name VERILOG_FILE custom_ip/rst_ctrl.sv
+set_global_assignment -name VERILOG_FILE custom_ip/user_csr_space_config3.v
+set_global_assignment -name SYSTEMVERILOG_FILE custom_ip/tsn_rsvd_csr.sv
+set_global_assignment -name SDC_FILE top_timing.sdc
+set_global_assignment -name IP_FILE hps_subsys/ip/hps_subsys/agilex_hps.ip
+set_global_assignment -name IP_FILE hps_subsys/ip/qsys_top/emif_io96b_hps.ip
+set_global_assignment -name QSYS_FILE hps_subsys/hps_subsys.qsys
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/axi_bridge_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/clock_bridge_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/intel_mge_phy_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/intel_systemclk_gts_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/iopll_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_1.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_2.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_3.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_4.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/mm_bridge_5.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/tsn_subsys_mm_bridge_6.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/reset_bridge_0.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/reset_bridge_1.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/tsn_subsys_reset_in.ip
+set_global_assignment -name IP_FILE tsn_subsys/ip/tsn_subsys/reset_ip.ip
+set_global_assignment -name QSYS_FILE tsn_subsys/tsn_subsys.qsys
+set_global_assignment -name IP_FILE ip/qsys_top/clk_100.ip
+set_global_assignment -name IP_FILE ip/qsys_top/rst_in.ip
+set_global_assignment -name IP_FILE ip/qsys_top/ocm.ip
+set_global_assignment -name IP_FILE ip/qsys_top/gts_inst.ip
+set_global_assignment -name IP_FILE ip/qsys_top/csr_rst.ip
+set_global_assignment -name QSYS_FILE qsys_top.qsys
+set_global_assignment -name SDC_FILE top_user.sdc
+set_global_assignment -name BOARD default
